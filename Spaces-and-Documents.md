@@ -24,15 +24,17 @@ deleted. See [The diary](Diary).
 ## The tree
 
 Inside a space, folders nest to any depth. The list shows the folder you are
-in: folders first, then documents and files, grouped by the day they were
-written.
+in: folders first, then documents and files by name. The diary is the
+exception: a journal, its entries are newest first and grouped by the day they
+are about, and each shows the time it was written where elsewhere a document
+shows when it was last edited.
 
 | key | what it does |
 | --- | --- |
 | `j` / `k`, `gg` / `G` | move, first, last |
 | `l`, `Enter` | open the document or file, or go into the folder |
 | `h` | up one level |
-| `o` | a new document here, straight into insert mode |
+| `o` | a new document here, straight into insert mode; when the space has [templates](Writing#templates), the line offers them first |
 | `O` | a new folder here |
 | `R` | rename what is under the cursor |
 | `x`, `dd` | delete it, into the trash |
@@ -68,9 +70,13 @@ linked to from anywhere behind the login.
 The line under the title says when it was written and last edited, how many
 words it has, how many documents link to it, and whether it is public. Click it,
 or press `gi`, for the info sheet: the document's headings, its earlier
-versions, the documents that link to it and its share link, one part at a time
-— `Tab` goes to the next. `gO`, `gh` and `gb` open it at their own part. In the
-reader:
+versions, the documents that link to it, the cards about it, its files and its
+share link, one part at a time — `Tab` goes to the next. `gO`, `gh`, `gb` and
+`gc` open it at their own part.
+
+![The cards about a document, in its info sheet](images/info.png)
+
+In the reader:
 
 | key | what it does |
 | --- | --- |

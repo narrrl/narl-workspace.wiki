@@ -63,8 +63,11 @@ desktop lowers its own; `Q`, `q` or `Esc` raises it again, and what was on
 screen is as it was. `Ctrl-Q` works from anywhere, the editor included: the
 scratchpad comes down with the last note being written, at its end, and
 `Ctrl-Q` again puts it away and goes back to the document, still writing where
-it was left. Firefox quits on `Ctrl-Q`, so there it is `Q` only. Its notes have no name, no space and no folder: a note is
-a body and the time it was last touched, newest on top.
+it was left. Firefox quits on `Ctrl-Q`, so there it is `Q` only. Its notes have no name,
+no space and no folder: a note is a body and the time it was last touched,
+newest on top.
+
+![The scratchpad, lowered over the documents](images/scratch.png)
 
 | key | what it does |
 | --- | --- |
@@ -150,7 +153,7 @@ A title is looked for in the space the link is written in first, then in every
 other. It matches a name in any case, or the slug of that name. Typing `[[` in
 the editor offers the titles of documents as the search finds them. A title
 that no document has yet is drawn dimmed, and following it offers to write that
-document.
+document, in the folder of the one linking to it.
 
 Links keep working when what they point at moves. Renaming a document, or a
 folder above it, or moving either, rewrites the links to it in every document
@@ -172,6 +175,9 @@ it is a template.
 
 - `:new meeting` starts a document from `templates/meeting`. `Tab` completes the
   template names.
+- `o` in a space with templates opens the line as `:new ` with them listed:
+  `Tab` picks one, and `Enter` on nothing makes a blank document. In the diary
+  `o` starts from `templates/day` without asking.
 - `:new meeting 2026-10-20 Budget` dates it and names it as well.
 
 In a template these placeholders are filled in, on the clock of
