@@ -4,7 +4,15 @@
 
 `i` or `a` on an open document edits it. The editor is CodeMirror 6 with the
 vim keymap: motions, operators, text objects, visual mode, registers, macros
-and `.` all work, and `:w`, `:wq` and `:q!` do what they do in vim.
+and `.` all work. It is the one editor in the app: a card's description and a
+note in the scratchpad are written in it too, and behave the same way.
+
+- What is written saves itself (see [Saving](#saving)); `:w` saves sooner.
+- `:q`, or `Esc` in normal mode, leaves the editor with what is still waiting
+  written first. Where that fails, the text stays on screen. `:wq` is the same.
+- `:q!` leaves and lets go of what is not saved yet.
+- `[[` offers the titles of documents as you type, in a description or a note
+  as well as a document.
 
 ![The editor](images/editor.png)
 
@@ -27,7 +35,9 @@ copies its address.
 ## Saving
 
 There is nothing to remember. Each change goes to the browser's storage as it is
-typed, and to the server a couple of seconds after typing stops.
+typed, and to the server a couple of seconds after typing stops. A card's
+description and a note are kept the same way, and the first three cases below
+hold for them too.
 
 - When the server cannot be reached, the draft stays in the browser and the
   save is tried again, less often the longer it fails, and at once when the
@@ -57,12 +67,14 @@ a body and the time it was last touched, newest on top.
 | `o` | a new note, written straight away |
 | `Enter`, `e`, `i` | write the note under the cursor |
 | `K` | keep it: a document in the folder being browsed (`:keep [title]`) |
+| `C` | make it a card, where `:card` puts one: the first line its title, the rest its description |
+| `A` | put it at the end of a document (`:append [document]`) |
 | `dd` | drop the note (asks y/N) |
 | `Q`, `q`, `Esc` | raise the scratchpad |
 
-A note is written in the same editor as a document, and saves itself a moment
-after each change: there is nothing to `:w`, though it does no harm. `Esc` in
-normal mode, or `:q`, goes back to the notes; a note left empty is not kept.
+A note is written in the same editor as a document, and saves itself the same
+way. `Esc` in normal mode, or `:q`, goes back to the notes; a note left empty is
+not kept.
 `:scratch <text>` takes a note from the command line without lowering the
 drawer.
 
@@ -70,6 +82,15 @@ Keeping a note makes it a document in the folder the tree is showing, and
 takes it off the scratchpad. Its first line is the title — `# Plan` or plain
 `Plan` alike — and the rest the body; `:keep <title>` names it instead and
 keeps every line. The document opens, and the drawer goes up.
+
+`C` makes the note a card on the list under the board's cursor, or in this
+space's inbox. `A` opens `:append` with the document on screen filled in;
+change it to any document's title — `Tab` completes it — and `Enter` puts the
+note at its end, as a paragraph of its own. The document's text before is kept
+in its history. Either way the note leaves the scratchpad, as it does with `K`.
+
+`/` finds notes too, listed under `notes` after the documents and the cards;
+`Enter` on one lowers the scratchpad with it under the cursor.
 
 The notes are in the backup, and an export of the whole workspace carries
 them in `.workspace.json`, so `:import! /` puts them back.
